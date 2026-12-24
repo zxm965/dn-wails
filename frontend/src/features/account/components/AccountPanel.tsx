@@ -1,5 +1,5 @@
 import { KeyRound, LogOut, RefreshCw, Upload } from 'lucide-react'
-import { type FormEvent, useEffect, useEffectEvent, useRef, useState } from 'react'
+import { type SubmitEvent, useEffect, useEffectEvent, useRef, useState } from 'react'
 
 import {
   Avatar,
@@ -127,7 +127,7 @@ export function AccountPanel() {
     }
   }
 
-  async function submit(event: FormEvent<HTMLFormElement>) {
+  async function submit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault()
     if (loading || saving || importing || !dirty) return
     if (!form.name.trim() || !form.email.trim()) {
@@ -145,7 +145,7 @@ export function AccountPanel() {
     }
   }
 
-  async function submitPassword(event: FormEvent<HTMLFormElement>) {
+  async function submitPassword(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault()
     if (!passwordForm.currentPassword) {
       notify({ title: '当前密码不能为空', tone: 'warning' })

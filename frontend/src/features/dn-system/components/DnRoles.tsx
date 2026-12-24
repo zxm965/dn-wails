@@ -1,5 +1,5 @@
 import { Pencil, Plus, RefreshCw, Trash2 } from 'lucide-react'
-import { type FormEvent, useEffect, useEffectEvent, useState } from 'react'
+import { type SubmitEvent, useEffect, useEffectEvent, useState } from 'react'
 
 import {
   Badge,
@@ -102,7 +102,7 @@ export function DnRoles() {
     setEditorOpen(true)
   }
 
-  async function submit(event: FormEvent<HTMLFormElement>) {
+  async function submit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault()
     if (!form.roleName.trim() || !form.profession.trim()) {
       notify({ title: '角色名和职业不能为空', tone: 'warning' })

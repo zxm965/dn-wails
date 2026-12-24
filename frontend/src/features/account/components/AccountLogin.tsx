@@ -1,5 +1,5 @@
 import { ShieldCheck } from 'lucide-react'
-import { type FormEvent, useEffect, useState } from 'react'
+import { type SubmitEvent, useEffect, useState } from 'react'
 
 import {
   Button,
@@ -44,7 +44,7 @@ export function AccountLogin({ onAuthenticated }: { onAuthenticated?: () => void
     window.localStorage.setItem(authTabStorageKey, activeTab)
   }, [activeTab])
 
-  async function submitLogin(event: FormEvent<HTMLFormElement>) {
+  async function submitLogin(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault()
     if (!loginForm.login.trim()) {
       notify({ title: '请输入用户名或邮箱', tone: 'warning' })
@@ -67,7 +67,7 @@ export function AccountLogin({ onAuthenticated }: { onAuthenticated?: () => void
     }
   }
 
-  async function submitRegistration(event: FormEvent<HTMLFormElement>) {
+  async function submitRegistration(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault()
     const accountName = registrationForm.account.trim()
     const email = registrationForm.email.trim().toLowerCase()

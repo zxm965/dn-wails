@@ -1,5 +1,5 @@
 import { BellRing, Send, ShieldCheck } from 'lucide-react'
-import { type FormEvent, useState } from 'react'
+import { type SubmitEvent, useState } from 'react'
 
 import { useSettings } from '@/features/settings'
 import { Badge, Button, Input, Label, Textarea } from '@/shared/components/ui'
@@ -71,7 +71,7 @@ export function SystemNotificationPanel({ embedded = false }: SystemNotification
     setIsRequestingPermission(false)
   }
 
-  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault()
 
     const normalizedSender = sender.trim()

@@ -1,5 +1,5 @@
 import { CalendarClock, Flag, ListTodo, Repeat2, Star, Trash2 } from 'lucide-react'
-import { useEffect, useState, type FormEvent } from 'react'
+import { useEffect, useState, type SubmitEvent } from 'react'
 
 import {
   Button,
@@ -92,7 +92,7 @@ export function TaskEditorDialog({
     setDraft((current) => (current ? { ...current, repeat: { ...current.repeat, ...patch } } : current))
   }
 
-  async function submit(event: FormEvent<HTMLFormElement>) {
+  async function submit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault()
     if (!draft || !draft.title.trim() || saving) return
     await onSave({

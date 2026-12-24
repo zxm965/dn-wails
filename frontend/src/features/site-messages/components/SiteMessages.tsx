@@ -10,7 +10,7 @@ import {
   Trash2,
   TriangleAlert,
 } from 'lucide-react'
-import { type FormEvent, useEffect, useEffectEvent, useRef, useState } from 'react'
+import { type SubmitEvent, useEffect, useEffectEvent, useRef, useState } from 'react'
 
 import { useAccount } from '@/features/account'
 import {
@@ -199,7 +199,7 @@ export function SiteMessages({ onNavigate }: { onNavigate: (target: AppView) => 
     setPublishOpen(true)
   }
 
-  async function submitPublish(event: FormEvent<HTMLFormElement>) {
+  async function submitPublish(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault()
     if (!form.title.trim() || !form.content.trim()) {
       notify({ title: '消息标题和内容不能为空', tone: 'warning' })

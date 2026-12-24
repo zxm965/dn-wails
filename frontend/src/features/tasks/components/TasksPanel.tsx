@@ -19,7 +19,7 @@ import {
   Star,
   Trash2,
 } from 'lucide-react'
-import { useEffect, useRef, useState, type DragEvent, type FormEvent, type KeyboardEvent } from 'react'
+import { useEffect, useRef, useState, type DragEvent, type KeyboardEvent, type SubmitEvent } from 'react'
 
 import { useAccount } from '@/features/account'
 import {
@@ -226,7 +226,7 @@ export function TasksPanel() {
     setEditorTask(taskInput(task))
   }
 
-  async function submitQuickTask(event: FormEvent) {
+  async function submitQuickTask(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault()
     const title = quickTitle.trim()
     if (!title || !selectedListID || working) return
@@ -327,7 +327,7 @@ export function TasksPanel() {
     setListDialogOpen(true)
   }
 
-  async function persistList(event: FormEvent) {
+  async function persistList(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault()
     if (!listDraft.title.trim() || working) return
     setWorking(true)

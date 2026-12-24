@@ -4,6 +4,14 @@
 
 ## [Unreleased]
 
+## [0.0.58] - 2026-12-24
+
+### 改进
+
+- 将 Wails 桌面框架和前端运行时同步升级至 3.2.0，保留 macOS 12 部署目标。
+- 更新 PostgreSQL 驱动、工坊字体处理库和前端组件依赖，同步升级 Go、TypeScript、Vite 等构建工具。
+- 账号、角色、周计划、站内消息、系统通知和任务表单统一使用 React 的 `SubmitEvent<HTMLFormElement>` 类型，移除已弃用的 `FormEvent` 引用。
+
 ## [0.0.57] - 2026-11-11
 
 ### 新增

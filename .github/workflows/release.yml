@@ -20,7 +20,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  NODE_VERSION: 26.12.1
+  NODE_VERSION: 26.15.1
   NODE_OPTIONS: --max-old-space-size=4096
   RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
   RELEASE_REPOSITORY: zxm965/dn-wails

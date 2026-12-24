@@ -10,7 +10,9 @@
 
 发布仅维护 macOS（universal）与 Windows（amd64）桌面端；构建入口固定使用 pnpm。macOS 在 macOS 主机构建，Windows 使用纯 Go 构建并可交叉编译；不维护 Linux、移动端、服务端或 Docker 构建模板。非目标平台的 Go 不可用适配仍用于明确降级与包级检查。
 
-依赖基线（2026-10-27）：Wails Go 模块、前端 runtime 和 CI CLI 统一为正式版 `v3.0.0`；Go 工具链使用 `1.26.10`（保持 macOS 12 兼容，最低语言版本仍为 `1.26.0`），CI Node.js 使用 `26.12.1`。lucide-react、React Router、Vite、oxfmt 和 oxlint 分别更新为 `1.61.0`、`8.5.0`、`8.3.5`、`0.74.0` 和 `1.89.0`；其余前后端已声明依赖经核对保持最新稳定版本（含 TypeScript `7.0.2`）。pnpm 使用 `frontend/package.json` 的 `packageManager` 版本 `12.15.0`，CI 从同一文件读取；依赖解析结果分别由 `pnpm-lock.yaml` 与 `go.sum` 记录。
+依赖基线（2026-12-24）采用 Wails `v3.2.0`，Go 模块和前端 `@wailsio/runtime` 保持同版，CI 按 `go.mod` 中的 Wails 版本安装 CLI。Go 工具链使用 `1.26.12`，最低语言版本为 `1.26.0`，macOS 部署目标仍为 12。CI 使用 Node.js `26.15.1`，并从 `frontend/package.json` 读取 pnpm 版本 `12.30.1`。
+
+前端构建使用 TypeScript `7.1.2` 和 Vite `8.4.5`，格式与静态检查使用 oxfmt `0.84.0` 和 oxlint `1.99.0`。前端依赖版本由 `frontend/pnpm-lock.yaml` 锁定，Go 模块依赖和校验和分别记录在 `go.mod` 和 `go.sum`。
 
 ## 后端依赖方向
 

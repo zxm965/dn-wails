@@ -1,5 +1,5 @@
 import { Minus, Pencil, Plus, RefreshCw, Sparkles, Trash2 } from 'lucide-react'
-import { type FormEvent, useEffect, useEffectEvent, useState } from 'react'
+import { type SubmitEvent, useEffect, useEffectEvent, useState } from 'react'
 
 import {
   Badge,
@@ -164,7 +164,7 @@ export function DnWeeklyPlans({ onNavigateRoles }: { onNavigateRoles: () => void
     setEditorOpen(true)
   }
 
-  async function submitEditor(event: FormEvent<HTMLFormElement>) {
+  async function submitEditor(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault()
     if (!form) return
     if (!form.roleProfessionId) {
@@ -493,7 +493,7 @@ function PlanEditor({
   form: WeeklyPlanInput | null
   onOpenChange: (open: boolean) => void
   onFormChange: (form: WeeklyPlanInput | null) => void
-  onSubmit: (event: FormEvent<HTMLFormElement>) => void
+  onSubmit: (event: SubmitEvent<HTMLFormElement>) => void
 }) {
   function update<Key extends keyof WeeklyPlanInput>(key: Key, value: WeeklyPlanInput[Key]) {
     if (form) onFormChange({ ...form, [key]: value })
